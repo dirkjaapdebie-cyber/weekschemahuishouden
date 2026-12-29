@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekschema Huishouden &amp; Koken</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #2c3e50;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 15px;
+      font-size: 13px;
+      line-height: 1.4;
+      background-color: #ffffff;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .print-btn {
+      background-color: #2874a6;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: #1b4f72;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background-color: #eef6f9;
+      border: 2px solid #b8d8e8;
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      margin: 0 0 4px 0;
+      font-size: 20px;
+      color: #1b4f72;
+    }
+
+    .header p {
+      margin: 0;
+      color: #34495e;
+      font-size: 13px;
+    }
+
+    h2 {
+      font-size: 15px;
+      color: #1b4f72;
+      border-bottom: 2px solid #5dade2;
+      padding-bottom: 3px;
+      margin: 14px 0 8px 0;
+    }
+
+    .daily-box {
+      background-color: #fdfefe;
+      border: 1px solid #d5dbdb;
+      border-left: 5px solid #48c9b0;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .daily-box p {
+      margin: 4px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+    }
+
+    th {
+      background-color: #2874a6;
+      color: #ffffff;
+      text-align: left;
+      padding: 6px 8px;
+      border: 1px solid #2874a6;
+    }
+
+    td {
+      padding: 6px 8px;
+      border: 1px solid #d5d8dc;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f8f9f9;
+    }
+
+    .checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 1.5px solid #2874a6;
+      border-radius: 2px;
+      margin: 0 5px 0 0;
+      vertical-align: -2px;
+      background-color: #ffffff;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .checkbox:checked {
+      background-color: #2874a6;
+    }
+
+    .checkbox:checked::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 0px;
+      width: 4px;
+      height: 7px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .kids-grid {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      flex: 1;
+      background-color: #fef9e7;
+      border: 1px solid #f7dc6f;
+      border-left: 5px solid #f1c40f;
+      padding: 8px 12px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px 0;
+      font-size: 13.5px;
+      color: #9a7d0a;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .card li {
+      margin-bottom: 5px;
+    }
+
+    .rotation {
+      flex: 1.15;
+      margin-bottom: 0;
+    }
+
+    .rotation th {
+      background-color: #e67e22;
+      border-color: #e67e22;
+    }
+
+    .rotation td {
+      border-color: #f5cba7;
+      background-color: #ffffff;
+    }
+
+    .write-line {
+      width: 100%;
+      border: none;
+      border-bottom: 1.5px solid #d5d8dc;
+      background: transparent;
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      padding: 1px 2px;
+    }
+
+    .write-line:focus {
+      outline: none;
+      border-bottom-color: #e67e22;
+    }
+
+    .tip {
+      background-color: #eafaf1;
+      border: 1px solid #a9dfbf;
+      padding: 8px 12px;
+      color: #1e8449;
+      border-radius: 6px;
+    }
+
+    @media screen and (max-width: 650px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .kids-grid {
+        flex-direction: column;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar no-print">
+    <button type="button" class="print-btn" onclick="window.print()">Printen / Opslaan als PDF</button>
+  </div>
+
+  <header class="header">
+    <div>
+      <h1>Weekschema Huishouden &amp; Koken</h1>
+      <p>Gelijkvloerse woning &bull; Gezin met 4 basisschoolkinderen</p>
+    </div>
+
+    <svg width="110" height="72" viewBox="0 0 120 78" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="98" cy="18" r="10" fill="#F4D03F"/>
+      <line x1="98" y1="3" x2="98" y2="6" stroke="#F4D03F" stroke-width="2" stroke-linecap="round"/>
+      <line x1="98" y1="30" x2="98" y2="33" stroke="#F4D03F" stroke-width="2" stroke-linecap="round"/>
+      <line x1="83" y1="18" x2="86" y2="18" stroke="#F4D03F" stroke-width="2" stroke-linecap="round"/>
+      <line x1="110" y1="18" x2="113" y2="18" stroke="#F4D03F" stroke-width="2" stroke-linecap="round"/>
+
+      <polygon points="12,42 48,16 84,42" fill="#E74C3C"/>
+      <rect x="18" y="42" width="60" height="30" fill="#FAD7A0" stroke="#D35400" stroke-width="1.5"/>
+      <rect x="42" y="52" width="12" height="20" fill="#873600"/>
+      <circle cx="51" cy="62" r="1.3" fill="#F4D03F"/>
+      <rect x="24" y="49" width="12" height="11" fill="#AED6F1" stroke="#2874A6" stroke-width="1"/>
+      <rect x="60" y="49" width="12" height="11" fill="#AED6F1" stroke="#2874A6" stroke-width="1"/>
+
+      <rect x="88" y="54" width="22" height="14" rx="3" fill="#5DADE2" stroke="#1B4F72" stroke-width="1.5"/>
+      <line x1="84" y1="57" x2="88" y2="57" stroke="#1B4F72" stroke-width="2" stroke-linecap="round"/>
+      <line x1="110" y1="57" x2="114" y2="57" stroke="#1B4F72" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="94" cy="46" r="3" fill="#D6EAF8" stroke="#5DADE2" stroke-width="1"/>
+      <circle cx="103" cy="42" r="4" fill="#D6EAF8" stroke="#5DADE2" stroke-width="1"/>
+      <circle cx="99" cy="34" r="2.2" fill="#D6EAF8" stroke="#5DADE2" stroke-width="1"/>
+
+      <line x1="5" y1="72" x2="115" y2="72" stroke="#27AE60" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </header>
+
+  <section>
+    <h2>1. Dagelijkse basisroutine (20&ndash;30 min. totaal)</h2>
+    <div class="daily-box">
+      <p><label><input type="checkbox" class="checkbox"> <strong>Ochtend:</strong> Bedden openslaan, luchten, vaatwasser uitruimen en ontbijtspullen wegwerken.</label></p>
+      <p><label><input type="checkbox" class="checkbox"> <strong>Tijdens koken:</strong> Aanrecht tussendoor afnemen, pannen omspoelen en vaatwasser inruimen.</label></p>
+      <p><label><input type="checkbox" class="checkbox"> <strong>Avond (10 min.):</strong> Gezamenlijke opruimronde woonkamer/gang en vaatwasser aanzetten.</label></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Weekplanning tijdens schooluren (Schoonmaken &amp; Koken)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 15%;">Dag</th>
+          <th style="width: 18%;">Focuszone</th>
+          <th style="width: 36%;">Schoonmaaktaken (overdag)</th>
+          <th style="width: 31%;">Slimme kookcombinatie</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><label><input type="checkbox" class="checkbox"> <strong>Maandag</strong></label></td>
+          <td>Woonkamer &amp; Hal</td>
+          <td>Woonkamer, eethoek &amp; hal stofzuigen en dweilen. Stoffen, kapstok &amp; schoenen ordenen.</td>
+          <td>Dubbele portie saus, soep of curry maken (vandaag + vriezer).</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="checkbox"> <strong>Dinsdag</strong></label></td>
+          <td>Badkamer &amp; Toilet</td>
+          <td>Sanitair schrobben, ontkalken, spiegels, wastafels en tegelvloer dweilen.</td>
+          <td>Groenten snijden voor 2 dagen of alvast een ovenschotel klaarmaken.</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="checkbox"> <strong>Woensdag</strong></label></td>
+          <td>Was &amp; Bedden</td>
+          <td>Alle bedden verschonen, wassen draaien, ophangen en opvouwen.</td>
+          <td><em>Korte schooldag:</em> opwarmen wat dinsdag al is voorbereid.</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="checkbox"> <strong>Donderdag</strong></label></td>
+          <td>Slaapkamers &amp; Gang</td>
+          <td>Alle slaapkamers &amp; gang stofzuigen en dweilen, stoffen, prullenbakjes legen.</td>
+          <td>Extra rijst, pasta of aardappelen koken als basis voor vrijdag.</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="checkbox"> <strong>Vrijdag</strong></label></td>
+          <td>Keuken &amp; Voorraad</td>
+          <td>Koelkast uitmesten en afnemen, oven/magnetron &amp; keukenkastjes schoonmaken.</td>
+          <td>Restjesmaaltijd van alles wat op moet v&oacute;&oacute;r de boodschappen.</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="checkbox"> <strong>Weekend</strong></label></td>
+          <td>Vrij &amp; Onderhoud</td>
+          <td>Alleen basisroutine + evt. 1 extra klus (ramen lappen of terras vegen).</td>
+          <td>Samen bakken of uitgebreider koken met de kinderen.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>3. Taken voor de 4 kinderen (na school &amp; avond)</h2>
+    <div class="kids-grid">
+      <div class="card">
+        <h3>Vaste dagelijkse klusjes (ieder voor zich)</h3>
+        <ul>
+          <li><label><input type="checkbox" class="checkbox"> <strong>Ochtend:</strong> Eigen bed terugslaan &amp; pyjama opruimen.</label></li>
+          <li><label><input type="checkbox" class="checkbox"> <strong>Na school:</strong> Tas uitpakken, broodtrommel op aanrecht, jas &amp; schoenen op vaste plek.</label></li>
+          <li><label><input type="checkbox" class="checkbox"> <strong>Avond:</strong> Eigen <em>deurmandje</em> mee naar de slaapkamer nemen.</label></li>
+          <li><label><input type="checkbox" class="checkbox"> <strong>Woensdagmiddag (15 min.):</strong> Slaapkamervloer vrijmaken voor donderdag.</label></li>
+        </ul>
+      </div>
+
+      <table class="rotation">
+        <thead>
+          <tr>
+            <th style="width: 34%;">Weektaak</th>
+            <th style="width: 40%;">Wat doe je?</th>
+            <th style="width: 26%;">Wie?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Tafeldekker</strong></td>
+            <td>Tafel dekken, bestek en beleg klaarzetten.</td>
+            <td><input type="text" class="write-line" aria-label="Naam voor Tafeldekker"></td>
+          </tr>
+          <tr>
+            <td><strong>2. Afruimer</strong></td>
+            <td>Borden afruimen en in de vaatwasser zetten.</td>
+            <td><input type="text" class="write-line" aria-label="Naam voor Afruimer"></td>
+          </tr>
+          <tr>
+            <td><strong>3. Vloer &amp; Afval</strong></td>
+            <td>Kruimels vegen na eten &amp; prullenbakjes legen.</td>
+            <td><input type="text" class="write-line" aria-label="Naam voor Vloer en Afval"></td>
+          </tr>
+          <tr>
+            <td><strong>4. Opruimchef</strong></td>
+            <td>Speelgoed in woonkamer opruimen (+ planten/dieren).</td>
+            <td><input type="text" class="write-line" aria-label="Naam voor Opruimchef"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip">
+      <strong>Gelijkvloers-tip:</strong> Zet bij elke slaapkamerdeur een klein mandje met naam. Rondslingerende spullen leg je daarin; na school neemt ieder zijn eigen mandje mee naar binnen!
+    </div>
+  </section>
+
+</body>
+</html>
