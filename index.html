@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weekschema Huishouden &amp; Koken</title>
+  <title>Mijn Sterrenschema • Huishouden &amp; Koken</title>
   <style>
     @page {
       size: A4 portrait;
-      margin: 12mm;
+      margin: 10mm;
     }
 
     * {
@@ -15,136 +15,362 @@
     }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #2c3e50;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 15px;
+      font-family: 'Segoe UI', 'Trebuchet MS', 'Comic Sans MS', sans-serif;
+      color: #4a3556;
+      margin: 0;
+      padding: 16px;
       font-size: 13px;
-      line-height: 1.4;
-      background-color: #ffffff;
+      line-height: 1.45;
+      background: linear-gradient(135deg, #ffeef6 0%, #f3ecff 50%, #e8fbf5 100%);
+      min-height: 100vh;
     }
 
+    .sheet {
+      max-width: 830px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 22px;
+      padding: 18px 20px;
+      border: 3px solid #ffc2dc;
+      box-shadow: 0 10px 28px rgba(214, 93, 152, 0.14);
+    }
+
+    /* Bovenbalk met taalschuif en printknop */
     .toolbar {
       display: flex;
-      justify-content: flex-end;
-      margin-bottom: 10px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 8px 14px;
+      background-color: #fff5fa;
+      border: 2px dashed #ffb3d4;
+      border-radius: 14px;
     }
 
-    .print-btn {
-      background-color: #2874a6;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 7px 14px;
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: #8e3b72;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .lang-label {
       font-size: 13px;
-      font-weight: 600;
+      opacity: 0.55;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .lang-label.active {
+      opacity: 1;
+      color: #c43b82;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #ff7eb3;
+      border-radius: 26px;
+      transition: background-color 0.25s;
       cursor: pointer;
     }
 
-    .print-btn:hover {
-      background-color: #1b4f72;
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      top: 3px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.25s;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     }
 
+    .switch input:checked + .slider {
+      background-color: #9b59b6;
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+    }
+
+    .print-btn {
+      background: linear-gradient(135deg, #ff7eb3 0%, #b36be6 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 20px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(179, 107, 230, 0.28);
+      transition: transform 0.15s;
+    }
+
+    .print-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Header */
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background-color: #eef6f9;
-      border: 2px solid #b8d8e8;
-      border-radius: 10px;
+      background: linear-gradient(135deg, #fff0f7 0%, #f5edff 100%);
+      border: 2.5px solid #f7b2d9;
+      border-radius: 18px;
       padding: 12px 18px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .header h1 {
       margin: 0 0 4px 0;
-      font-size: 20px;
-      color: #1b4f72;
+      font-size: 21px;
+      color: #b53471;
     }
 
     .header p {
       margin: 0;
-      color: #34495e;
+      color: #6c4a7b;
       font-size: 13px;
+      font-weight: 600;
     }
 
+    /* Sterren-uitdaging balk (5 taken = verrassing van mama) */
+    .challenge-box {
+      background: linear-gradient(135deg, #fff9e6 0%, #fff0f6 100%);
+      border: 2.5px solid #ffd166;
+      border-radius: 18px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .challenge-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #9b3d7a;
+      margin-bottom: 8px;
+    }
+
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .star-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 2px dashed #f5c678;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      filter: grayscale(1) opacity(0.45);
+      transition: transform 0.3s ease, filter 0.3s ease, background-color 0.3s ease;
+    }
+
+    .star-badge.earned {
+      filter: none;
+      background-color: #fff3b0;
+      border: 2px solid #f9ca24;
+      box-shadow: 0 3px 10px rgba(249, 202, 36, 0.45);
+      animation: starBounce 0.45s ease;
+    }
+
+    .gift-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #fff0f6;
+      border: 2px dashed #ff85b3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      opacity: 0.5;
+      cursor: default;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .gift-badge.unlocked {
+      opacity: 1;
+      border: 2.5px solid #ff4d94;
+      background: linear-gradient(135deg, #ffe0ee, #fff3b0);
+      box-shadow: 0 4px 12px rgba(255, 77, 148, 0.4);
+      cursor: pointer;
+      animation: giftWiggle 1.2s ease infinite;
+    }
+
+    @keyframes starBounce {
+      0% { transform: scale(0.7); }
+      55% { transform: scale(1.3) rotate(10deg); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes giftWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-8deg) scale(1.08); }
+      75% { transform: rotate(8deg) scale(1.08); }
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 440px;
+      height: 12px;
+      margin: 0 auto;
+      background-color: #f3e5f5;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e1bee7;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff7eb3, #feca57, #1dd1a1, #a29bfe);
+      border-radius: 12px;
+      transition: width 0.35s ease;
+    }
+
+    /* Kopjes */
     h2 {
-      font-size: 15px;
-      color: #1b4f72;
-      border-bottom: 2px solid #5dade2;
-      padding-bottom: 3px;
+      font-size: 15.5px;
+      color: #8e3b8e;
+      border-bottom: 2.5px dotted #f3a6d0;
+      padding-bottom: 4px;
       margin: 14px 0 8px 0;
     }
 
+    /* Dagelijkse routine */
     .daily-box {
-      background-color: #fdfefe;
-      border: 1px solid #d5dbdb;
-      border-left: 5px solid #48c9b0;
-      padding: 8px 12px;
+      background-color: #f2fffb;
+      border: 2px solid #9be7d8;
+      border-inline-start: 6px solid #1dd1a1;
+      border-radius: 14px;
+      padding: 9px 14px;
       margin-bottom: 12px;
     }
 
     .daily-box p {
-      margin: 4px 0;
+      margin: 5px 0;
     }
 
+    /* Tabellen */
     table {
       width: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0;
       margin-bottom: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #e2c6f3;
     }
 
     th {
-      background-color: #2874a6;
+      background: linear-gradient(135deg, #b36be6 0%, #8e54e9 100%);
       color: #ffffff;
-      text-align: left;
-      padding: 6px 8px;
-      border: 1px solid #2874a6;
+      text-align: start;
+      padding: 7px 9px;
+      border-bottom: 2px solid #d5b4ee;
     }
 
     td {
-      padding: 6px 8px;
-      border: 1px solid #d5d8dc;
+      padding: 6px 9px;
+      border-bottom: 1px solid #f0e1fa;
+      border-inline-end: 1px solid #f0e1fa;
       vertical-align: top;
+      text-align: start;
+    }
+
+    td:last-child {
+      border-inline-end: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
     }
 
     tr:nth-child(even) td {
-      background-color: #f8f9f9;
+      background-color: #fcf7ff;
+    }
+
+    /* Speelse vinkvakjes */
+    .task-label {
+      cursor: pointer;
     }
 
     .checkbox {
       appearance: none;
       -webkit-appearance: none;
       display: inline-block;
-      width: 13px;
-      height: 13px;
-      border: 1.5px solid #2874a6;
-      border-radius: 2px;
-      margin: 0 5px 0 0;
-      vertical-align: -2px;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #ff6b9d;
+      border-radius: 5px;
+      margin-inline-end: 6px;
+      margin-top: 0;
+      margin-bottom: 0;
+      vertical-align: -3px;
       background-color: #ffffff;
       cursor: pointer;
       position: relative;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .checkbox:hover {
+      border-color: #b36be6;
     }
 
     .checkbox:checked {
-      background-color: #2874a6;
+      background: linear-gradient(135deg, #ff7eb3, #f9ca24);
+      border-color: #ff6b9d;
+      animation: popCheck 0.32s ease;
     }
 
     .checkbox:checked::after {
-      content: "";
+      content: "★";
       position: absolute;
-      left: 3px;
-      top: 0px;
-      width: 4px;
-      height: 7px;
-      border: solid #ffffff;
-      border-width: 0 2px 2px 0;
-      transform: rotate(45deg);
+      left: 1px;
+      top: -2px;
+      font-size: 11px;
+      color: #ffffff;
+      line-height: 16px;
     }
 
+    @keyframes popCheck {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35) rotate(-8deg); }
+      100% { transform: scale(1); }
+    }
+
+    /* Onderste grid kinderen */
     .kids-grid {
       display: flex;
       gap: 12px;
@@ -154,21 +380,22 @@
 
     .card {
       flex: 1;
-      background-color: #fef9e7;
-      border: 1px solid #f7dc6f;
-      border-left: 5px solid #f1c40f;
-      padding: 8px 12px;
+      background-color: #fff8fc;
+      border: 2px solid #ffb8d9;
+      border-inline-start: 6px solid #ff6b9d;
+      border-radius: 14px;
+      padding: 9px 13px;
     }
 
     .card h3 {
       margin: 0 0 6px 0;
-      font-size: 13.5px;
-      color: #9a7d0a;
+      font-size: 14px;
+      color: #c43b82;
     }
 
     .card ul {
       margin: 0;
-      padding-left: 18px;
+      padding-inline-start: 18px;
     }
 
     .card li {
@@ -178,43 +405,151 @@
     .rotation {
       flex: 1.15;
       margin-bottom: 0;
+      border-color: #ffd38c;
     }
 
     .rotation th {
-      background-color: #e67e22;
-      border-color: #e67e22;
+      background: linear-gradient(135deg, #ff9f43 0%, #ff6b9d 100%);
+      border-bottom-color: #ffd38c;
     }
 
     .rotation td {
-      border-color: #f5cba7;
-      background-color: #ffffff;
+      border-color: #ffe8c2;
+      background-color: #fffdf8;
     }
 
     .write-line {
       width: 100%;
       border: none;
-      border-bottom: 1.5px solid #d5d8dc;
+      border-bottom: 2px dotted #f3a6d0;
       background: transparent;
       font-family: inherit;
       font-size: inherit;
-      color: inherit;
+      color: #6c4a7b;
+      font-weight: 600;
       padding: 1px 2px;
     }
 
     .write-line:focus {
       outline: none;
-      border-bottom-color: #e67e22;
+      border-bottom-color: #ff6b9d;
     }
 
     .tip {
-      background-color: #eafaf1;
-      border: 1px solid #a9dfbf;
-      padding: 8px 12px;
-      color: #1e8449;
-      border-radius: 6px;
+      background-color: #fff9e6;
+      border: 2px dashed #f9ca24;
+      padding: 9px 14px;
+      color: #8c5a00;
+      border-radius: 14px;
+    }
+
+    /* Verrassing Modal (NL + Arabisch tegelijk) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(89, 34, 78, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9990;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: linear-gradient(180deg, #fff5fa 0%, #ffffff 45%, #fff9e6 100%);
+      border: 4px solid #ff7eb3;
+      border-radius: 26px;
+      max-width: 470px;
+      width: 100%;
+      padding: 22px 22px 18px 22px;
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(181, 52, 113, 0.35);
+      animation: modalPop 0.35s ease;
+    }
+
+    @keyframes modalPop {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    .modal-icon {
+      font-size: 46px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      margin: 0 0 12px 0;
+      font-size: 19px;
+      color: #b53471;
+    }
+
+    .msg-block {
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .msg-nl {
+      background-color: #ffeef6;
+      border: 2px solid #ffb3d4;
+      color: #7b2253;
+      direction: ltr;
+      text-align: center;
+    }
+
+    .msg-ar {
+      background-color: #f3ecff;
+      border: 2px solid #d5b4ee;
+      color: #55257a;
+      direction: rtl;
+      text-align: center;
+      font-size: 15.5px;
+    }
+
+    .modal-close-btn {
+      margin-top: 6px;
+      background: linear-gradient(135deg, #ff6b9d 0%, #9b59b6 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 24px;
+      padding: 10px 26px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(155, 89, 182, 0.35);
+    }
+
+    .modal-close-btn:hover {
+      transform: scale(1.03);
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
     }
 
     @media screen and (max-width: 650px) {
+      body {
+        padding: 8px;
+      }
+
+      .sheet {
+        padding: 12px;
+      }
+
       .header {
         flex-direction: column;
         align-items: flex-start;
@@ -228,164 +563,660 @@
     @media print {
       body {
         padding: 0;
+        background: #ffffff;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
+      .sheet {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+
       .no-print {
-        display: none;
+        display: none !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="toolbar no-print">
-    <button type="button" class="print-btn" onclick="window.print()">Printen / Opslaan als PDF</button>
-  </div>
+  <canvas id="confetti-canvas" class="no-print"></canvas>
 
-  <header class="header">
-    <div>
-      <h1>Weekschema Huishouden &amp; Koken</h1>
-      <p>Gelijkvloerse woning &bull; Gezin met 4 basisschoolkinderen</p>
-    </div>
+  <!-- Feestmelding bij 5 taken (Nederlands + Algerijns Arabisch) -->
+  <div class="modal-backdrop no-print" id="surprise-modal" role="dialog" aria-modal="true" aria-labelledby="surprise-title">
+    <div class="modal-card">
+      <div class="modal-icon">🎁👑🌟</div>
+      <h2 class="modal-title" id="surprise-title">Hoera! Verrassing van Mama! &bull; مفاجأة ماما!</h2>
 
-    <svg width="110" height="72" viewBox="0 0 120 78" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="98" cy="18" r="10" fill="#F4D03F"/>
-      <line x1="98" y1="3" x2="98" y2="6" stroke="#F4D03F" stroke-width="2" stroke-linecap="round"/>
-      <line x1="98" y1="30" x2="98" y2="33" stroke="#F4D03F" stroke-width="2" stroke-linecap="round"/>
-      <line x1="83" y1="18" x2="86" y2="18" stroke="#F4D03F" stroke-width="2" stroke-linecap="round"/>
-      <line x1="110" y1="18" x2="113" y2="18" stroke="#F4D03F" stroke-width="2" stroke-linecap="round"/>
-
-      <polygon points="12,42 48,16 84,42" fill="#E74C3C"/>
-      <rect x="18" y="42" width="60" height="30" fill="#FAD7A0" stroke="#D35400" stroke-width="1.5"/>
-      <rect x="42" y="52" width="12" height="20" fill="#873600"/>
-      <circle cx="51" cy="62" r="1.3" fill="#F4D03F"/>
-      <rect x="24" y="49" width="12" height="11" fill="#AED6F1" stroke="#2874A6" stroke-width="1"/>
-      <rect x="60" y="49" width="12" height="11" fill="#AED6F1" stroke="#2874A6" stroke-width="1"/>
-
-      <rect x="88" y="54" width="22" height="14" rx="3" fill="#5DADE2" stroke="#1B4F72" stroke-width="1.5"/>
-      <line x1="84" y1="57" x2="88" y2="57" stroke="#1B4F72" stroke-width="2" stroke-linecap="round"/>
-      <line x1="110" y1="57" x2="114" y2="57" stroke="#1B4F72" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="94" cy="46" r="3" fill="#D6EAF8" stroke="#5DADE2" stroke-width="1"/>
-      <circle cx="103" cy="42" r="4" fill="#D6EAF8" stroke="#5DADE2" stroke-width="1"/>
-      <circle cx="99" cy="34" r="2.2" fill="#D6EAF8" stroke="#5DADE2" stroke-width="1"/>
-
-      <line x1="5" y1="72" x2="115" y2="72" stroke="#27AE60" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-  </header>
-
-  <section>
-    <h2>1. Dagelijkse basisroutine (20&ndash;30 min. totaal)</h2>
-    <div class="daily-box">
-      <p><label><input type="checkbox" class="checkbox"> <strong>Ochtend:</strong> Bedden openslaan, luchten, vaatwasser uitruimen en ontbijtspullen wegwerken.</label></p>
-      <p><label><input type="checkbox" class="checkbox"> <strong>Tijdens koken:</strong> Aanrecht tussendoor afnemen, pannen omspoelen en vaatwasser inruimen.</label></p>
-      <p><label><input type="checkbox" class="checkbox"> <strong>Avond (10 min.):</strong> Gezamenlijke opruimronde woonkamer/gang en vaatwasser aanzetten.</label></p>
-    </div>
-  </section>
-
-  <section>
-    <h2>2. Weekplanning tijdens schooluren (Schoonmaken &amp; Koken)</h2>
-    <table>
-      <thead>
-        <tr>
-          <th style="width: 15%;">Dag</th>
-          <th style="width: 18%;">Focuszone</th>
-          <th style="width: 36%;">Schoonmaaktaken (overdag)</th>
-          <th style="width: 31%;">Slimme kookcombinatie</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><label><input type="checkbox" class="checkbox"> <strong>Maandag</strong></label></td>
-          <td>Woonkamer &amp; Hal</td>
-          <td>Woonkamer, eethoek &amp; hal stofzuigen en dweilen. Stoffen, kapstok &amp; schoenen ordenen.</td>
-          <td>Dubbele portie saus, soep of curry maken (vandaag + vriezer).</td>
-        </tr>
-        <tr>
-          <td><label><input type="checkbox" class="checkbox"> <strong>Dinsdag</strong></label></td>
-          <td>Badkamer &amp; Toilet</td>
-          <td>Sanitair schrobben, ontkalken, spiegels, wastafels en tegelvloer dweilen.</td>
-          <td>Groenten snijden voor 2 dagen of alvast een ovenschotel klaarmaken.</td>
-        </tr>
-        <tr>
-          <td><label><input type="checkbox" class="checkbox"> <strong>Woensdag</strong></label></td>
-          <td>Was &amp; Bedden</td>
-          <td>Alle bedden verschonen, wassen draaien, ophangen en opvouwen.</td>
-          <td><em>Korte schooldag:</em> opwarmen wat dinsdag al is voorbereid.</td>
-        </tr>
-        <tr>
-          <td><label><input type="checkbox" class="checkbox"> <strong>Donderdag</strong></label></td>
-          <td>Slaapkamers &amp; Gang</td>
-          <td>Alle slaapkamers &amp; gang stofzuigen en dweilen, stoffen, prullenbakjes legen.</td>
-          <td>Extra rijst, pasta of aardappelen koken als basis voor vrijdag.</td>
-        </tr>
-        <tr>
-          <td><label><input type="checkbox" class="checkbox"> <strong>Vrijdag</strong></label></td>
-          <td>Keuken &amp; Voorraad</td>
-          <td>Koelkast uitmesten en afnemen, oven/magnetron &amp; keukenkastjes schoonmaken.</td>
-          <td>Restjesmaaltijd van alles wat op moet v&oacute;&oacute;r de boodschappen.</td>
-        </tr>
-        <tr>
-          <td><label><input type="checkbox" class="checkbox"> <strong>Weekend</strong></label></td>
-          <td>Vrij &amp; Onderhoud</td>
-          <td>Alleen basisroutine + evt. 1 extra klus (ramen lappen of terras vegen).</td>
-          <td>Samen bakken of uitgebreider koken met de kinderen.</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>3. Taken voor de 4 kinderen (na school &amp; avond)</h2>
-    <div class="kids-grid">
-      <div class="card">
-        <h3>Vaste dagelijkse klusjes (ieder voor zich)</h3>
-        <ul>
-          <li><label><input type="checkbox" class="checkbox"> <strong>Ochtend:</strong> Eigen bed terugslaan &amp; pyjama opruimen.</label></li>
-          <li><label><input type="checkbox" class="checkbox"> <strong>Na school:</strong> Tas uitpakken, broodtrommel op aanrecht, jas &amp; schoenen op vaste plek.</label></li>
-          <li><label><input type="checkbox" class="checkbox"> <strong>Avond:</strong> Eigen <em>deurmandje</em> mee naar de slaapkamer nemen.</label></li>
-          <li><label><input type="checkbox" class="checkbox"> <strong>Woensdagmiddag (15 min.):</strong> Slaapkamervloer vrijmaken voor donderdag.</label></li>
-        </ul>
+      <div class="msg-block msg-nl">
+        <strong>Supergoed gedaan, kleine prinses! 🌸</strong><br>
+        Je hebt <strong>5 taken</strong> uitgevoerd! Daarom krijg je nu een <strong>kleine verrassing van mama</strong>! 💖
       </div>
 
-      <table class="rotation">
+      <div class="msg-block msg-ar">
+        <strong>يعطيك الصحة يا أميرة الشاطرة! 🌸</strong><br>
+        كمّلتي <strong>5 مهام</strong>! على هادي رايحة تاخدي <strong>مفاجأة صغيرة من عند ماما</strong>! 💖
+      </div>
+
+      <button type="button" class="modal-close-btn" id="close-modal-btn">Joepie! &bull; ياي! ✨</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="toolbar no-print">
+      <label class="lang-toggle" for="lang-switch">
+        <span class="lang-label active" id="label-nl">Nederlands</span>
+        <span class="switch">
+          <input type="checkbox" id="lang-switch" aria-label="Schakel taal tussen Nederlands en Algerijns Arabisch">
+          <span class="slider"></span>
+        </span>
+        <span class="lang-label" id="label-ar">الدارجة الجزائرية</span>
+      </label>
+
+      <button type="button" class="print-btn" onclick="window.print()" data-i18n="print_btn">
+        🖨️ Printen / PDF
+      </button>
+    </div>
+
+    <header class="header">
+      <div>
+        <h1 data-i18n="title">👑 Mijn Sterrenschema: Huis &amp; Koken 🌸</h1>
+        <p data-i18n="subtitle">Gelijkvloers huisje &bull; Superteam met 4 kinderen</p>
+      </div>
+
+      <!-- Lief meisjesachtig huisje met regenboog, lachend zonnetje en sterretjes -->
+      <svg width="138" height="82" viewBox="0 0 140 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Regenboog -->
+        <path d="M 10 52 Q 48 2 86 52" fill="none" stroke="#ff7eb3" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 14 52 Q 48 8 82 52" fill="none" stroke="#feca57" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 18 52 Q 48 14 78 52" fill="none" stroke="#48dbfb" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Lachend zonnetje -->
+        <circle cx="114" cy="20" r="11" fill="#feca57"/>
+        <circle cx="110.5" cy="18.5" r="1.2" fill="#6c4a7b"/>
+        <circle cx="117.5" cy="18.5" r="1.2" fill="#6c4a7b"/>
+        <path d="M 111 22.5 Q 114 25.5 117 22.5" fill="none" stroke="#6c4a7b" stroke-width="1.3" stroke-linecap="round"/>
+        <line x1="114" y1="3" x2="114" y2="6" stroke="#feca57" stroke-width="2" stroke-linecap="round"/>
+        <line x1="114" y1="34" x2="114" y2="37" stroke="#feca57" stroke-width="2" stroke-linecap="round"/>
+        <line x1="97" y1="20" x2="100" y2="20" stroke="#feca57" stroke-width="2" stroke-linecap="round"/>
+        <line x1="128" y1="20" x2="131" y2="20" stroke="#feca57" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Huisje -->
+        <polygon points="16,44 48,20 80,44" fill="#ff6b9d" stroke="#d63384" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="21" y="44" width="54" height="30" rx="2" fill="#fff5d6" stroke="#f3a6d0" stroke-width="1.5"/>
+        <rect x="42" y="53" width="12" height="21" rx="6" fill="#a29bfe" stroke="#6c5ce7" stroke-width="1.2"/>
+        <circle cx="51" cy="64" r="1.3" fill="#feca57"/>
+        <rect x="26" y="50" width="11" height="10" rx="2" fill="#81ecec" stroke="#00cec9" stroke-width="1.2"/>
+        <rect x="59" y="50" width="11" height="10" rx="2" fill="#81ecec" stroke="#00cec9" stroke-width="1.2"/>
+
+        <!-- Kookpannetje met hartjes -->
+        <rect x="96" y="58" width="22" height="13" rx="4" fill="#ff9ff3" stroke="#c44569" stroke-width="1.5"/>
+        <line x1="92" y1="61" x2="96" y2="61" stroke="#c44569" stroke-width="2" stroke-linecap="round"/>
+        <line x1="118" y1="61" x2="122" y2="61" stroke="#c44569" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="102" cy="50" r="2.8" fill="#ffe0ee" stroke="#ff6b9d" stroke-width="1"/>
+        <circle cx="111" cy="45" r="3.5" fill="#ffe0ee" stroke="#ff6b9d" stroke-width="1"/>
+        <circle cx="106" cy="37" r="2" fill="#ffe0ee" stroke="#ff6b9d" stroke-width="1"/>
+
+        <!-- Grasje & bloemetjes -->
+        <line x1="6" y1="74" x2="134" y2="74" stroke="#1dd1a1" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="12" cy="72" r="2.5" fill="#ff7eb3"/>
+        <circle cx="88" cy="72" r="2.5" fill="#feca57"/>
+        <circle cx="126" cy="72" r="2.5" fill="#a29bfe"/>
+      </svg>
+    </header>
+
+    <!-- Sterren-uitdaging: bij 5 taken verrassing van mama -->
+    <div class="challenge-box">
+      <div class="challenge-text" id="challenge-text">
+        🌟 Sterren-uitdaging: nog <strong>5</strong> taken tot een verrassing van mama!
+      </div>
+      <div class="stars-row" aria-hidden="true">
+        <span class="star-badge" data-star="1">⭐</span>
+        <span class="star-badge" data-star="2">⭐</span>
+        <span class="star-badge" data-star="3">⭐</span>
+        <span class="star-badge" data-star="4">⭐</span>
+        <span class="star-badge" data-star="5">⭐</span>
+        <button type="button" class="gift-badge" id="gift-badge" title="Verrassing van mama">🎁</button>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <section>
+      <h2 data-i18n="sec1_title">✨ 1. Elke dag eventjes (20&ndash;30 min. totaal)</h2>
+      <div class="daily-box">
+        <p>
+          <label class="task-label">
+            <input type="checkbox" class="checkbox">
+            <span data-i18n="daily_morning"><strong>Ochtend:</strong> Bedden openslaan, raam open, vaatwasser uitruimen en ontbijtspullen opruimen.</span>
+          </label>
+        </p>
+        <p>
+          <label class="task-label">
+            <input type="checkbox" class="checkbox">
+            <span data-i18n="daily_cooking"><strong>Tijdens koken:</strong> Aanrecht afnemen, pannen omspoelen en vaatwasser inruimen.</span>
+          </label>
+        </p>
+        <p>
+          <label class="task-label">
+            <input type="checkbox" class="checkbox">
+            <span data-i18n="daily_evening"><strong>Avond (10 min.):</strong> Samen woonkamer/gang opruimen en vaatwasser aanzetten.</span>
+          </label>
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="sec2_title">🌈 2. Weekplanning (Schoonmaken &amp; Koken)</h2>
+      <table>
         <thead>
           <tr>
-            <th style="width: 34%;">Weektaak</th>
-            <th style="width: 40%;">Wat doe je?</th>
-            <th style="width: 26%;">Wie?</th>
+            <th style="width: 15%;" data-i18n="th_day">Dag</th>
+            <th style="width: 18%;" data-i18n="th_zone">Plekje</th>
+            <th style="width: 36%;" data-i18n="th_clean">Schoonmaaktaken (overdag)</th>
+            <th style="width: 31%;" data-i18n="th_cook">Slimme kookcombinatie</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>1. Tafeldekker</strong></td>
-            <td>Tafel dekken, bestek en beleg klaarzetten.</td>
-            <td><input type="text" class="write-line" aria-label="Naam voor Tafeldekker"></td>
+            <td>
+              <label class="task-label">
+                <input type="checkbox" class="checkbox">
+                <strong data-i18n="mon">Maandag</strong>
+              </label>
+            </td>
+            <td data-i18n="mon_zone">Woonkamer &amp; Hal</td>
+            <td data-i18n="mon_clean">Woonkamer, eethoek &amp; hal stofzuigen en dweilen. Stoffen, kapstok &amp; schoenen ordenen.</td>
+            <td data-i18n="mon_cook">Dubbele portie saus, soep of curry maken (vandaag + vriezer).</td>
           </tr>
           <tr>
-            <td><strong>2. Afruimer</strong></td>
-            <td>Borden afruimen en in de vaatwasser zetten.</td>
-            <td><input type="text" class="write-line" aria-label="Naam voor Afruimer"></td>
+            <td>
+              <label class="task-label">
+                <input type="checkbox" class="checkbox">
+                <strong data-i18n="tue">Dinsdag</strong>
+              </label>
+            </td>
+            <td data-i18n="tue_zone">Badkamer &amp; Toilet</td>
+            <td data-i18n="tue_clean">Sanitair schrobben, ontkalken, spiegels, wastafels en tegelvloer dweilen.</td>
+            <td data-i18n="tue_cook">Groenten snijden voor 2 dagen of alvast een ovenschotel klaarmaken.</td>
           </tr>
           <tr>
-            <td><strong>3. Vloer &amp; Afval</strong></td>
-            <td>Kruimels vegen na eten &amp; prullenbakjes legen.</td>
-            <td><input type="text" class="write-line" aria-label="Naam voor Vloer en Afval"></td>
+            <td>
+              <label class="task-label">
+                <input type="checkbox" class="checkbox">
+                <strong data-i18n="wed">Woensdag</strong>
+              </label>
+            </td>
+            <td data-i18n="wed_zone">Was &amp; Bedden</td>
+            <td data-i18n="wed_clean">Alle bedden verschonen, wassen draaien, ophangen en opvouwen.</td>
+            <td data-i18n="wed_cook"><em>Korte schooldag:</em> opwarmen wat dinsdag al is voorbereid.</td>
           </tr>
           <tr>
-            <td><strong>4. Opruimchef</strong></td>
-            <td>Speelgoed in woonkamer opruimen (+ planten/dieren).</td>
-            <td><input type="text" class="write-line" aria-label="Naam voor Opruimchef"></td>
+            <td>
+              <label class="task-label">
+                <input type="checkbox" class="checkbox">
+                <strong data-i18n="thu">Donderdag</strong>
+              </label>
+            </td>
+            <td data-i18n="thu_zone">Slaapkamers &amp; Gang</td>
+            <td data-i18n="thu_clean">Alle slaapkamers &amp; gang stofzuigen en dweilen, stoffen, prullenbakjes legen.</td>
+            <td data-i18n="thu_cook">Extra rijst, pasta of aardappelen koken als basis voor vrijdag.</td>
+          </tr>
+          <tr>
+            <td>
+              <label class="task-label">
+                <input type="checkbox" class="checkbox">
+                <strong data-i18n="fri">Vrijdag</strong>
+              </label>
+            </td>
+            <td data-i18n="fri_zone">Keuken &amp; Voorraad</td>
+            <td data-i18n="fri_clean">Koelkast uitmesten en afnemen, oven/magnetron &amp; keukenkastjes schoonmaken.</td>
+            <td data-i18n="fri_cook">Restjesmaaltijd van alles wat op moet v&oacute;&oacute;r de boodschappen.</td>
+          </tr>
+          <tr>
+            <td>
+              <label class="task-label">
+                <input type="checkbox" class="checkbox">
+                <strong data-i18n="wknd">Weekend</strong>
+              </label>
+            </td>
+            <td data-i18n="wknd_zone">Vrij &amp; Onderhoud</td>
+            <td data-i18n="wknd_clean">Alleen basisroutine + evt. 1 extra klus (ramen lappen of terras vegen).</td>
+            <td data-i18n="wknd_cook">Samen bakken of uitgebreider koken met de kinderen.</td>
           </tr>
         </tbody>
       </table>
-    </div>
+    </section>
 
-    <div class="tip">
-      <strong>Gelijkvloers-tip:</strong> Zet bij elke slaapkamerdeur een klein mandje met naam. Rondslingerende spullen leg je daarin; na school neemt ieder zijn eigen mandje mee naar binnen!
-    </div>
-  </section>
+    <section>
+      <h2 data-i18n="sec3_title">🎀 3. Supermissies voor de kinderen (na school &amp; avond)</h2>
+      <div class="kids-grid">
+        <div class="card">
+          <h3 data-i18n="card_title">🌟 Jouw eigen dagelijkse klusjes</h3>
+          <ul>
+            <li>
+              <label class="task-label">
+                <input type="checkbox" class="checkbox">
+                <span data-i18n="kid_morning"><strong>Ochtend:</strong> Eigen bed terugslaan &amp; pyjama opruimen.</span>
+              </label>
+            </li>
+            <li>
+              <label class="task-label">
+                <input type="checkbox" class="checkbox">
+                <span data-i18n="kid_school"><strong>Na school:</strong> Tas uitpakken, broodtrommel op aanrecht, jas &amp; schoenen netjes zetten.</span>
+              </label>
+            </li>
+            <li>
+              <label class="task-label">
+                <input type="checkbox" class="checkbox">
+                <span data-i18n="kid_evening"><strong>Avond:</strong> Eigen <em>deurmandje</em> mee naar je kamer nemen.</span>
+              </label>
+            </li>
+            <li>
+              <label class="task-label">
+                <input type="checkbox" class="checkbox">
+                <span data-i18n="kid_wed"><strong>Woensdagmiddag (15 min.):</strong> Vloer van je slaapkamer vrijmaken.</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <table class="rotation">
+          <thead>
+            <tr>
+              <th style="width: 34%;" data-i18n="th_task">Weekmissie</th>
+              <th style="width: 40%;" data-i18n="th_what">Wat doe je?</th>
+              <th style="width: 26%;" data-i18n="th_who">Wie?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="task1"><strong>1. Tafelprinses</strong></td>
+              <td data-i18n="task1_desc">Tafel dekken, bestek en beleg klaarzetten.</td>
+              <td><input type="text" class="write-line" aria-label="Naam voor taak 1"></td>
+            </tr>
+            <tr>
+              <td data-i18n="task2"><strong>2. Afruimer</strong></td>
+              <td data-i18n="task2_desc">Borden afruimen en in de vaatwasser zetten.</td>
+              <td><input type="text" class="write-line" aria-label="Naam voor taak 2"></td>
+            </tr>
+            <tr>
+              <td data-i18n="task3"><strong>3. Kruimelheld</strong></td>
+              <td data-i18n="task3_desc">Kruimels vegen na eten &amp; prullenbakjes legen.</td>
+              <td><input type="text" class="write-line" aria-label="Naam voor taak 3"></td>
+            </tr>
+            <tr>
+              <td data-i18n="task4"><strong>4. Opruimchef</strong></td>
+              <td data-i18n="task4_desc">Speelgoed opruimen (+ plantjes/diertjes verzorgen).</td>
+              <td><input type="text" class="write-line" aria-label="Naam voor taak 4"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tip" data-i18n="tip">
+        💡 <strong>Gelijkvloers-tip:</strong> Zet bij elke slaapkamerdeur een klein mandje met naam. Rondslingerende spullen leg je daarin; na school neemt ieder zijn eigen mandje mee naar binnen!
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const translations = {
+        nl: {
+          page_title: "Mijn Sterrenschema • Huishouden & Koken",
+          print_btn: "🖨️ Printen / PDF",
+          title: "👑 Mijn Sterrenschema: Huis &amp; Koken 🌸",
+          subtitle: "Gelijkvloers huisje &bull; Superteam met 4 kinderen",
+          sec1_title: "✨ 1. Elke dag eventjes (20&ndash;30 min. totaal)",
+          daily_morning: "<strong>Ochtend:</strong> Bedden openslaan, raam open, vaatwasser uitruimen en ontbijtspullen opruimen.",
+          daily_cooking: "<strong>Tijdens koken:</strong> Aanrecht afnemen, pannen omspoelen en vaatwasser inruimen.",
+          daily_evening: "<strong>Avond (10 min.):</strong> Samen woonkamer/gang opruimen en vaatwasser aanzetten.",
+          sec2_title: "🌈 2. Weekplanning (Schoonmaken &amp; Koken)",
+          th_day: "Dag",
+          th_zone: "Plekje",
+          th_clean: "Schoonmaaktaken (overdag)",
+          th_cook: "Slimme kookcombinatie",
+          mon: "Maandag",
+          mon_zone: "Woonkamer &amp; Hal",
+          mon_clean: "Woonkamer, eethoek &amp; hal stofzuigen en dweilen. Stoffen, kapstok &amp; schoenen ordenen.",
+          mon_cook: "Dubbele portie saus, soep of curry maken (vandaag + vriezer).",
+          tue: "Dinsdag",
+          tue_zone: "Badkamer &amp; Toilet",
+          tue_clean: "Sanitair schrobben, ontkalken, spiegels, wastafels en tegelvloer dweilen.",
+          tue_cook: "Groenten snijden voor 2 dagen of alvast een ovenschotel klaarmaken.",
+          wed: "Woensdag",
+          wed_zone: "Was &amp; Bedden",
+          wed_clean: "Alle bedden verschonen, wassen draaien, ophangen en opvouwen.",
+          wed_cook: "<em>Korte schooldag:</em> opwarmen wat dinsdag al is voorbereid.",
+          thu: "Donderdag",
+          thu_zone: "Slaapkamers &amp; Gang",
+          thu_clean: "Alle slaapkamers &amp; gang stofzuigen en dweilen, stoffen, prullenbakjes legen.",
+          thu_cook: "Extra rijst, pasta of aardappelen koken als basis voor vrijdag.",
+          fri: "Vrijdag",
+          fri_zone: "Keuken &amp; Voorraad",
+          fri_clean: "Koelkast uitmesten en afnemen, oven/magnetron &amp; keukenkastjes schoonmaken.",
+          fri_cook: "Restjesmaaltijd van alles wat op moet v&oacute;&oacute;r de boodschappen.",
+          wknd: "Weekend",
+          wknd_zone: "Vrij &amp; Onderhoud",
+          wknd_clean: "Alleen basisroutine + evt. 1 extra klus (ramen lappen of terras vegen).",
+          wknd_cook: "Samen bakken of uitgebreider koken met de kinderen.",
+          sec3_title: "🎀 3. Supermissies voor de kinderen (na school &amp; avond)",
+          card_title: "🌟 Jouw eigen dagelijkse klusjes",
+          kid_morning: "<strong>Ochtend:</strong> Eigen bed terugslaan &amp; pyjama opruimen.",
+          kid_school: "<strong>Na school:</strong> Tas uitpakken, broodtrommel op aanrecht, jas &amp; schoenen netjes zetten.",
+          kid_evening: "<strong>Avond:</strong> Eigen <em>deurmandje</em> mee naar je kamer nemen.",
+          kid_wed: "<strong>Woensdagmiddag (15 min.):</strong> Vloer van je slaapkamer vrijmaken.",
+          th_task: "Weekmissie",
+          th_what: "Wat doe je?",
+          th_who: "Wie?",
+          task1: "<strong>1. Tafelprinses</strong>",
+          task1_desc: "Tafel dekken, bestek en beleg klaarzetten.",
+          task2: "<strong>2. Afruimer</strong>",
+          task2_desc: "Borden afruimen en in de vaatwasser zetten.",
+          task3: "<strong>3. Kruimelheld</strong>",
+          task3_desc: "Kruimels vegen na eten &amp; prullenbakjes legen.",
+          task4: "<strong>4. Opruimchef</strong>",
+          task4_desc: "Speelgoed opruimen (+ plantjes/diertjes verzorgen).",
+          tip: "💡 <strong>Gelijkvloers-tip:</strong> Zet bij elke slaapkamerdeur een klein mandje met naam. Rondslingerende spullen leg je daarin; na school neemt ieder zijn eigen mandje mee naar binnen!"
+        },
+        "ar-dz": {
+          page_title: "جدول النجمات • شغل الدار والطياب",
+          print_btn: "🖨️ طبع / PDF",
+          title: "👑 جدول النجمات تاعي: الدار والطياب 🌸",
+          subtitle: "دار أرضية &bull; فريق شاطر مع 4 ولاد",
+          sec1_title: "✨ 1. الروتين اليومي الخفيف (20&ndash;30 دقيقة في المجموع)",
+          daily_morning: "<strong>الصباح:</strong> طلق الفراش، حلّ الطاقة، فرّغ غسالة الماعن ولمّ صوالح الفطور.",
+          daily_cooking: "<strong>وقت الطياب:</strong> مسح البوطاجي، شلّل الطناجر وستّف الماعن في الغسالة.",
+          daily_evening: "<strong>العشية (10 دقايق):</strong> جمع جماعي لبيت القعاد والكولوار وشعّل غسالة الماعن.",
+          sec2_title: "🌈 2. برنامج الأسبوع (التنقية والطياب)",
+          th_day: "النهار",
+          th_zone: "البلاصة",
+          th_clean: "شغل التنقية (في النهار)",
+          th_cook: "تنظيم ذكي للطياب",
+          mon: "الإثنين",
+          mon_zone: "بيت القعاد والدخلة",
+          mon_clean: "كنّس وسيّق بيت القعاد، بلاصة الماكلة والدخلة. نفض الغبرة، رتّب المعلق والصباط.",
+          mon_cook: "طيّب كمية مضاعفة تاع صوص، شربة ولا مرقة (لليوم + الكونجيلاتور).",
+          tue: "الثلاثاء",
+          tue_zone: "الدوش والتواليت",
+          tue_clean: "حكّ الدوش والتواليت، نحّي الكالكير، مسح المرايات، لافابو وسيّق الزليج.",
+          tue_cook: "قطّع الخضرة ليومين ولا وجّد بلا في الكوشة مسبقا.",
+          wed: "الأربعاء",
+          wed_zone: "الغسيل والفراش",
+          wed_clean: "بدّل كامل الفراش، دوّر الماشينة، أنشر الحوايج وطبّقهم.",
+          wed_cook: "<em>نهار قراية قصير:</em> سخّن برك واش وجّدت نهار الثلاث.",
+          thu: "الخميس",
+          thu_zone: "بيوت الرقاد والكولوار",
+          thu_clean: "كنّس وسيّق كامل بيوت الرقاد والكولوار، نفض الغبرة، فرّغ سلات الزبل الصغار.",
+          thu_cook: "طيّب زيادة تاع روز، مقرونة ولا بطاطا كأساس لنهار الجمعة.",
+          fri: "الجمعة",
+          fri_zone: "الكوزينة والمونة",
+          fri_clean: "فرّغ ومسح الفريجيدار، نقّي الكوشة/الميكرو-أوند والبلاكارات تاع الكوزينة.",
+          fri_cook: "ماكلة البقايا من كامل الحوايج اللي لازم يخلصو قبل القضيان.",
+          wknd: "الويكاند",
+          wknd_zone: "راحة وزيادة خفيفة",
+          wknd_clean: "غير الروتين اليومي + إلا قدرت حاجة واحدة زيادة (مسح التواقي ولا كنيس التيراس).",
+          wknd_cook: "ديرو قاطو ولا طيّبو ماكلة شابّة مجموعين مع الولاد.",
+          sec3_title: "🎀 3. مهام الأبطال الصغار (بعد القراية وفي العشية)",
+          card_title: "🌟 المهام اليومية تاعك",
+          kid_morning: "<strong>الصباح:</strong> اطوي فراشك ولمّ البيجامة تاعك.",
+          kid_school: "<strong>بعد القراية:</strong> فرّغ الكارطاب، حط بواتة اللمجة فوق البوطاجي، الفيستة والصباط في بلاصتهم.",
+          kid_evening: "<strong>العشية:</strong> ارفد <em>السلة تاع باب بيتك</em> ودخّلها معاك.",
+          kid_wed: "<strong>الأربعاء لعشية (15 دقيقة):</strong> فرّغ قاعة بيت الرقاد.",
+          th_task: "مهمة الأسبوع",
+          th_what: "واش دير؟",
+          th_who: "شكون؟",
+          task1: "<strong>1. أميرة الطابلة</strong>",
+          task1_desc: "فرّش الطابلة وحط الفراشط، المغارف والماكلة.",
+          task2: "<strong>2. لمّام الطابلة</strong>",
+          task2_desc: "لمّ الطباسا وحطهم في غسالة الماعن.",
+          task3: "<strong>3. بطل الفتات</strong>",
+          task3_desc: "كنّس الفتات بعد الماكلة وفرّغ سلات الزبل الصغار.",
+          task4: "<strong>4. شاف الترتيب</strong>",
+          task4_desc: "لمّ اللعب في بيت القعاد (+ اسقي الغرس/وكل الحيوانات).",
+          tip: "💡 <strong>نصيحة لدار أرضية:</strong> حط عند باب كل بيت سلة صغيرة بالاسم. الحوايج اللي مرميين حطهم فيها؛ وبعد القراية كل واحد يرفد السلة تاعو يدخّلها لبيتو!"
+        }
+      };
+
+      let currentLang = "nl";
+      let completedCount = 0;
+      const TARGET_TASKS = 5;
+
+      const langSwitch = document.getElementById("lang-switch");
+      const labelNl = document.getElementById("label-nl");
+      const labelAr = document.getElementById("label-ar");
+      const i18nElements = document.querySelectorAll("[data-i18n]");
+      const challengeText = document.getElementById("challenge-text");
+      const starBadges = document.querySelectorAll(".star-badge");
+      const giftBadge = document.getElementById("gift-badge");
+      const progressFill = document.getElementById("progress-fill");
+      const modal = document.getElementById("surprise-modal");
+      const closeModalBtn = document.getElementById("close-modal-btn");
+
+      function updateChallengeBanner() {
+        const remaining = Math.max(0, TARGET_TASKS - completedCount);
+
+        if (currentLang === "nl") {
+          if (completedCount < TARGET_TASKS) {
+            const woord = remaining === 1 ? "taak" : "taken";
+            challengeText.innerHTML =
+              `🌟 Sterren-uitdaging: nog <strong>${remaining}</strong> ${woord} tot een verrassing van mama!`;
+          } else {
+            challengeText.innerHTML =
+              `🎉 Hoera! <strong>${completedCount}</strong> taken gedaan — jij krijgt een verrassing van mama! 🎁`;
+          }
+        } else {
+          if (completedCount < TARGET_TASKS) {
+            if (remaining === 1) {
+              challengeText.innerHTML =
+                `🌟 تحدّي النجمات: بقاتلك <strong>1</strong> مهمة برك على مفاجأة من عند ماما!`;
+            } else {
+              challengeText.innerHTML =
+                `🌟 تحدّي النجمات: بقاولك <strong>${remaining}</strong> مهام على مفاجأة من عند ماما!`;
+            }
+          } else {
+            challengeText.innerHTML =
+              `🎉 برافو عليك! كمّلتي <strong>${completedCount}</strong> مهام — عندك مفاجأة من عند ماما! 🎁`;
+          }
+        }
+
+        starBadges.forEach((star, idx) => {
+          star.classList.toggle("earned", idx < completedCount);
+        });
+
+        const unlocked = completedCount >= TARGET_TASKS;
+        giftBadge.classList.toggle("unlocked", unlocked);
+
+        const pct = Math.min(100, (completedCount / TARGET_TASKS) * 100);
+        progressFill.style.width = pct + "%";
+      }
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        const dict = translations[lang];
+        const isArabic = lang === "ar-dz";
+
+        document.documentElement.lang = isArabic ? "ar-DZ" : "nl";
+        document.documentElement.dir = isArabic ? "rtl" : "ltr";
+        document.title = dict.page_title;
+
+        labelNl.classList.toggle("active", !isArabic);
+        labelAr.classList.toggle("active", isArabic);
+
+        i18nElements.forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        updateChallengeBanner();
+      }
+
+      langSwitch.addEventListener("change", function () {
+        setLanguage(this.checked ? "ar-dz" : "nl");
+      });
+
+      /* Modal openen & sluiten */
+      function openSurpriseModal() {
+        modal.classList.add("open");
+      }
+
+      function closeSurpriseModal() {
+        modal.classList.remove("open");
+      }
+
+      closeModalBtn.addEventListener("click", closeSurpriseModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) {
+          closeSurpriseModal();
+        }
+      });
+
+      giftBadge.addEventListener("click", function () {
+        if (completedCount >= TARGET_TASKS) {
+          openSurpriseModal();
+        }
+      });
+
+      /* Beloningsconfetti (met sterretjes!) */
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let animationId = null;
+
+      const confettiColors = [
+        "#ff6b9d", "#ff9ff3", "#feca57",
+        "#48dbfb", "#1dd1a1", "#a29bfe", "#ff9f43"
+      ];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function drawStar(ctx, r) {
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const angle = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+          const x = Math.cos(angle) * r;
+          const y = Math.sin(angle) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function launchConfetti(originX, originY, count) {
+        const shapes = ["rect", "circle", "star"];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.8 + Math.random() * 7;
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.8,
+            size: 5 + Math.random() * 6,
+            color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+            rotation: Math.random() * 360,
+            rotationSpeed: (Math.random() - 0.5) * 14,
+            gravity: 0.2,
+            drag: 0.985,
+            alpha: 1,
+            shape: shapes[Math.floor(Math.random() * shapes.length)]
+          });
+        }
+
+        if (!animationId) {
+          animateConfetti();
+        }
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotationSpeed;
+          p.alpha -= 0.01;
+
+          if (p.alpha <= 0 || p.y > canvas.height + 25) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+
+          if (p.shape === "rect") {
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.6);
+          } else if (p.shape === "star") {
+            drawStar(ctx, p.size * 0.65);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.35, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+
+        if (particles.length > 0) {
+          animationId = requestAnimationFrame(animateConfetti);
+        } else {
+          animationId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      const taskCheckboxes = document.querySelectorAll(".checkbox");
+
+      taskCheckboxes.forEach((box) => {
+        box.addEventListener("change", function () {
+          const prevCount = completedCount;
+          completedCount = Array.from(taskCheckboxes).filter((cb) => cb.checked).length;
+
+          updateChallengeBanner();
+
+          if (this.checked) {
+            const rect = this.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+            launchConfetti(originX, originY, 42);
+
+            /* Bij precies het behalen van 5 taken: groot feest + tweetalige melding */
+            if (prevCount < TARGET_TASKS && completedCount >= TARGET_TASKS) {
+              setTimeout(() => {
+                launchConfetti(window.innerWidth * 0.25, window.innerHeight * 0.35, 75);
+                launchConfetti(window.innerWidth * 0.5, window.innerHeight * 0.25, 75);
+                launchConfetti(window.innerWidth * 0.75, window.innerHeight * 0.35, 75);
+                openSurpriseModal();
+              }, 220);
+            }
+          }
+        });
+      });
+
+      updateChallengeBanner();
+    })();
+  </script>
 
 </body>
 </html>
